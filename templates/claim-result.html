@@ -1,0 +1,19 @@
+{{if .Verified}}
+<div id="claim-status-{{.Claim.Index}}" class="claim-status status-success" hx-swap-oob="true"><span class="status-check">✓</span><span>已验证</span></div>
+{{else}}
+<div id="claim-status-{{.Claim.Index}}" class="claim-status status-failure" hx-swap-oob="true"><span class="status-cross">×</span><span>验证失败</span></div>
+{{end}}
+<div class="claim-result {{if .Verified}}result-success{{else}}result-failure{{end}}">
+  <div class="result-line">
+    <span class="result-icon">{{if .Verified}}✓{{else}}×{{end}}</span>
+    <strong>{{if .Verified}}claim 已通过验证{{else}}claim 未通过验证{{end}}</strong>
+  </div>
+  {{if .Claim.Matched}}
+  <div class="result-links">
+    {{if .Claim.ProfileLink}}<a href="{{.Claim.ProfileLink}}" target="_blank" rel="noopener">查看 profile ↗</a>{{end}}
+    {{if .Claim.ProofLink}}<a href="{{.Claim.ProofLink}}" target="_blank" rel="noopener">查看 proof ↗</a>{{end}}
+  </div>
+  {{end}}
+  {{if .VerificationError}}<p class="result-error">{{.VerificationError}}</p>{{end}}
+  {{if .ProxyDescription}}<p class="result-note">{{.ProxyDescription}}</p>{{end}}
+</div>

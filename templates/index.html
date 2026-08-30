@@ -1,0 +1,48 @@
+{{define "index.html"}}
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="使用 Ariadne Signature Profile 验证在线身份">
+  <title>Keyoxide · ASPE 身份验证</title>
+  <link rel="stylesheet" href="/static/app.css">
+  <script src="https://unpkg.com/htmx.org@2.0.4"></script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="/" aria-label="Keyoxide 首页"><span class="brand-mark">K</span> Keyoxide</a>
+    <span class="header-note">ASPE identity verification</span>
+  </div>
+</header>
+<main class="container home">
+  <section class="hero">
+    <p class="eyebrow">ARIADNE SIGNATURE PROFILE</p>
+    <h1>验证一个在线身份</h1>
+    <p class="lead">输入 ASPE URI，获取经过签名验证的 profile，并检查它声明的在线身份。</p>
+    <form class="search-card" action="/profile" method="get">
+      <label for="profile-uri">ASPE profile URI</label>
+      <div class="search-row">
+        <input id="profile-uri" name="uri" type="text" value="{{.Query}}" placeholder="aspe:example.org:ABCDEFGHIJKLMNOPQRSTUVWXYZ23" autocomplete="off" spellcheck="false" required>
+        <button type="submit">验证 profile</button>
+      </div>
+      <p class="hint">格式：<code>aspe:域名:26 位 Base32 指纹</code></p>
+    </form>
+  </section>
+
+  <section class="info-grid">
+    <article class="info-card">
+      <span class="card-icon">✓</span>
+      <div><h2>签名优先</h2><p>服务端先验证 JWS 签名、公钥指纹和 profile 内容，再展示结果。</p></div>
+    </article>
+    <article class="info-card">
+      <span class="card-icon">↗</span>
+      <div><h2>渐进增强</h2><p>页面使用 htmx 异步验证 claim；即使没有脚本，也能阅读 profile 基本信息。</p></div>
+    </article>
+  </section>
+</main>
+<footer class="site-footer"><div class="container">ASPE v0 · Powered by Ariadne Identity</div></footer>
+</body>
+</html>
+{{end}}

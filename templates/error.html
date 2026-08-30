@@ -1,0 +1,24 @@
+{{define "error.html"}}
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>无法验证 · Keyoxide</title>
+  <link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+<header class="site-header"><div class="container header-inner"><a class="brand" href="/"><span class="brand-mark">K</span> Keyoxide</a></div></header>
+<main class="container narrow">
+  <section class="error-card">
+    <div class="status-symbol status-failure">!</div>
+    <p class="eyebrow">VERIFICATION ERROR</p>
+    <h1>无法验证这个 profile</h1>
+    <p>{{.Error}}</p>
+    <a class="button secondary" href="/">返回首页</a>
+  </section>
+</main>
+<footer class="site-footer"><div class="container">ASPE v0 · Powered by Ariadne Identity</div></footer>
+</body>
+</html>
+{{end}}

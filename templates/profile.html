@@ -1,0 +1,74 @@
+{{define "profile.html"}}
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="{{.Entry.Profile.Name}} 的 ASPE identity profile">
+  <title>{{.Entry.Profile.Name}} · Keyoxide</title>
+  <link rel="stylesheet" href="/static/app.css">
+  <script src="https://unpkg.com/htmx.org@2.0.4"></script>
+</head>
+<body style="--profile-color: {{.Entry.Profile.Color}}">
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="/" aria-label="Keyoxide 首页"><span class="brand-mark">K</span> Keyoxide</a>
+    <a class="header-link" href="/">验证另一个 profile</a>
+  </div>
+</header>
+<main class="container profile-page">
+  <section class="profile-hero">
+    <div class="avatar-wrap">
+      {{if .Entry.Profile.AvatarURL}}<img class="avatar" src="{{.Entry.Profile.AvatarURL}}" alt="{{.Entry.Profile.Name}} 的头像">{{else}}<div class="avatar avatar-placeholder" aria-hidden="true">{{printf "%.1s" .Entry.Profile.Name}}</div>{{end}}
+    </div>
+    <div class="profile-heading">
+      <p class="eyebrow">VERIFIED ASPE PROFILE</p>
+      <h1>{{.Entry.Profile.Name}}</h1>
+      {{if .Entry.Profile.Description}}<p class="description">{{.Entry.Profile.Description}}</p>{{end}}
+      {{if .Entry.Profile.Email}}<p class="email">{{.Entry.Profile.Email}}</p>{{end}}
+      <a class="profile-uri" href="/profile?uri={{urlquery .Entry.Profile.URI.String}}"><code>{{.Entry.Profile.URI.String}}</code></a>
+    </div>
+    <div class="signature-badge"><span>✓</span><strong>签名有效</strong><small>{{.Entry.Profile.Key.Algorithm}}</small></div>
+  </section>
+
+  <section class="claims-section">
+    <div class="section-heading"><div><p class="eyebrow">IDENTITY CLAIMS</p><h2>身份声明</h2></div><span class="count">{{len .Entry.Claims}} 条</span></div>
+    <div class="claims-list">
+      {{range .Entry.Claims}}
+      <details class="claim-card {{if .Matched}}claim-matched{{else}}claim-unsupported{{end}}" id="claim-{{.Index}}">
+        <summary class="claim-summary">
+          <div class="claim-icon">
+            {{if .Matched}}
+              {{if .ProviderIconURL}}<img class="provider-icon" src="{{.ProviderIconURL}}" data-fallback-url="{{.ProviderFaviconURL}}" alt="" aria-hidden="true" loading="lazy" onerror="if (this.dataset.fallbackUrl) { const fallback = this.dataset.fallbackUrl; this.dataset.fallbackUrl = ''; this.src = fallback; } else { this.hidden = true; this.nextElementSibling.hidden = false; }"><span class="claim-icon-fallback" hidden>↗</span>
+              {{else if .ProviderFaviconURL}}<img class="provider-icon" src="{{.ProviderFaviconURL}}" alt="" aria-hidden="true" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false;"><span class="claim-icon-fallback" hidden>↗</span>
+              {{else}}<span class="claim-icon-fallback">↗</span>{{end}}
+            {{else}}<span class="claim-icon-fallback">?</span>{{end}}
+          </div>
+          <div class="claim-main">
+            {{if .Matched}}<h3>{{.ProfileName}}</h3><span class="provider">{{.ProviderName}}</span>{{else}}<h3>未识别的 claim</h3><span class="provider">暂不支持</span>{{end}}
+            <span class="claim-uri">{{.URI}}</span>
+          </div>
+          <div id="claim-status-{{.Index}}" class="claim-status status-pending"><span class="spinner"></span><span>验证中</span></div>
+        </summary>
+        <div class="claim-details" hx-get="{{.VerificationURL}}" hx-trigger="load" hx-swap="innerHTML">
+          <p class="loading-text">正在获取 proof 并验证…</p>
+          <noscript><p class="loading-text">启用 JavaScript 后可加载验证结果。</p></noscript>
+        </div>
+      </details>
+      {{end}}
+    </div>
+  </section>
+
+  <section class="key-section">
+    <div class="section-heading"><div><p class="eyebrow">PUBLIC KEY</p><h2>签名公钥</h2></div></div>
+    <dl class="key-details">
+      <div><dt>算法</dt><dd>{{.Entry.Profile.Key.Algorithm}}</dd></div>
+      <div><dt>曲线</dt><dd>{{.Entry.Profile.Key.Curve}}</dd></div>
+      <div><dt>指纹</dt><dd><code>{{.Entry.Profile.Key.Fingerprint}}</code></dd></div>
+    </dl>
+  </section>
+</main>
+<footer class="site-footer"><div class="container">ASPE v0 · Powered by Ariadne Identity</div></footer>
+</body>
+</html>
+{{end}}
