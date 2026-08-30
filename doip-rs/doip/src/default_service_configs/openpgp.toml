@@ -1,0 +1,21 @@
+[about]
+name = "OpenPGP"
+shortname = "openpgp"
+
+[profile]
+display = "{{ claim_uri.parts.0 | upper }}"
+uri = "https://keys.openpgp.org/search?q={{ claim_uri.parts.0 | upper }}"
+
+[claim]
+uri = '^openpgp4fpr:([A-Fa-f0-9]{40})$'
+uri_is_ambiguous = false
+
+[proof]
+
+[proof.request]
+uri = "https://keys.openpgp.org/vks/v1/by-fingerprint/{{ claim_uri.parts.0 | upper }}"
+protocol = "openpgp"
+access_restrictions = "none"
+
+[proof.response]
+format = "armored-openpgp"

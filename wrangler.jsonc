@@ -1,0 +1,8 @@
+{
+  "name": "keyoxide-go-web",
+  "main": "./build/worker/shim.mjs",
+  "compatibility_date": "2025-07-18",
+  "build": {
+    "command": "pnpm run build"
+  },
+}

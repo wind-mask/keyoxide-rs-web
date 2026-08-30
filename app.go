@@ -151,9 +151,12 @@ func (a *app) handleClaimVerify(w http.ResponseWriter, r *http.Request) {
 		a.render(w, "claim-result.html", http.StatusOK, result)
 		return
 	}
-	proxys := Spec.Proxys
+	proxys := make(Spec.Proxyst, len(Spec.Proxys)+1)
+	for id, proxy := range Spec.Proxys {
+		proxys[id] = proxy
+	}
 	proxys["matrix"] = Spec.MatrixProxy{
-		AccessToken: matrix_AccessToken,
+		AccessToken: matrixAccessToken(),
 	}
 	verifier := ariadne.MakeClaimVerifierR(proxys)
 	results := verifier([]Spec.ClaimMatchResult{claim.Match}, entry.Profile.URI.String())

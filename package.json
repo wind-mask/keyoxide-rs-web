@@ -1,0 +1,14 @@
+{
+  "name": "keyoxide-go-web",
+  "version": "0.0.0",
+  "private": true,
+  "scripts": {
+    "build": "cargo install -q \"worker-build@^0.8\" && worker-build --release --no-panic-recovery",
+    "deploy": "wrangler deploy",
+    "dev": "wrangler dev --local",
+    "start": "wrangler dev --local"
+  },
+  "devDependencies": {
+    "wrangler": "^4.127.1"
+  }
+}

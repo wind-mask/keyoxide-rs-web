@@ -1,0 +1,33 @@
+# This definition is adapted from
+# orcid.js by Tim Haase 2023
+# Licensed under the Apache License, Version 2.0
+# see https://codeberg.org/keyoxide/doipjs/pulls/47/files
+# and
+# https://codeberg.org/keyoxide/doipjs/src/commit/c52da9dfe6242a666faf4e0cec6dd9f05199e7fc/src/serviceProviders/orcid.js
+
+[about]
+name = "ORCiD"
+shortname = "orcid"
+homepage = "https://orcid.org"
+
+[profile]
+display = "{{ claim_uri.parts.0 }}"
+uri = "https://orcid.org/{{ claim_uri.parts.0 }}"
+
+[claim]
+uri = '^https://orcid.org/(.*)/?'
+uri_is_ambiguous = false
+
+[proof]
+
+[proof.request]
+uri = "https://orcid.org/{{ claim_uri.parts.0 }}"
+protocol = "http"
+access_restrictions = "none"
+
+[proof.response]
+format = "json"
+
+[proof.target]
+relation = "contains"
+path = ['person', 'keywords', 'keyword', 'content']

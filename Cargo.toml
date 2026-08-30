@@ -1,0 +1,32 @@
+[package]
+name = "keyoxide-worker"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+base64 = "0.22"
+data-encoding = "2.8"
+bcrypt = { version = "0.15", default-features = false, features = ["alloc", "js"] }
+doip = { path = "doip-rs/doip", default-features = false, features = ["aspe", "discourse", "dns", "forem", "forgejo", "gitea", "github_gist", "github_social", "gitlab", "hackernews", "liberapay", "lichess", "lobsters", "mastodon", "matrix", "misskey", "opencollective", "openpgp", "orcid", "owncast", "pleroma", "reddit", "sourcehut", "telegram", "twitter"] }
+ed25519-dalek = { version = "2.2", default-features = false }
+p256 = { version = "0.13", default-features = false, features = ["ecdsa"] }
+pgp = { version = "0.20", default-features = false, features = ["wasm"] }
+regex = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+rust-argon2 = "2.1"
+sha2 = "0.10"
+url = "2.5"
+urlencoding = "2.1"
+wasm-bindgen = "0.2"
+worker = { version = "0.8", features = ["http"] }
+worker-macros = { version = "0.8", features = ["http"] }
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+strip = true

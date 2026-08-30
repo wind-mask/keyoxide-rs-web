@@ -1,0 +1,25 @@
+[about]
+name = "SourceHut"
+shortname = "sourcehut"
+homepage = "https://sourcehut.org"
+
+[profile]
+display = "{{ claim_uri.parts.0 }}"
+uri = "https://sr.ht/~{{ claim_uri.parts.0 }}"
+
+[claim]
+uri = '^https:\/\/git\.sr\.ht\/~([^~/]*)\/([^/]*)(?:\/tree\/([^/]*))?\/?'
+uri_is_ambiguous = false
+
+[proof.request]
+uri = "https://git.sr.ht/~{{ claim_uri.parts.0 }}/{{ claim_uri.parts.1 }}/blob/{{ claim_uri.parts.2 | default: \"main\" }}/proof.md"
+protocol = "http"
+access_restrictions = "none"
+
+[proof.response]
+format = "plaintext"
+
+[proof.target]
+relation = "contains"
+path = []
+

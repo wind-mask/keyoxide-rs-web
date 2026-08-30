@@ -1,0 +1,25 @@
+[about]
+name = "Telegram"
+shortname = "telegram"
+
+[profile]
+display = "@{{ claim_uri.parts.0 }}"
+uri = "https://t.me/{{ claim_uri.parts.0 }}"
+
+[claim]
+uri = '^https://t\.me/([A-Za-z0-9_]+)\?proof=([A-Za-z0-9_-]+)$'
+uri_is_ambiguous = false
+
+[proof]
+
+[proof.request]
+uri = "https://t.me/{{ claim_uri.parts.1 }}"
+protocol = "http"
+access_restrictions = "none"
+
+[proof.response]
+format = "plaintext"
+
+[proof.target]
+relation = "contains"
+path = []

@@ -1,0 +1,21 @@
+[about]
+name = "Ariadne Signature Profile"
+shortname = "aspe"
+
+[profile]
+display = "{{ claim_uri.parts.1 }}@{{ claim_uri.parts.0 }}"
+uri = "https://{{ claim_uri.parts.0 }}"
+
+[claim]
+uri = '^aspe:([a-zA-Z0-9.-]+):([A-Z2-7]+)$'
+uri_is_ambiguous = false
+
+[proof]
+
+[proof.request]
+uri = "https://{{ claim_uri.parts.0 }}/.well-known/aspe/id/{{ claim_uri.parts.1 }}"
+protocol = "aspe"
+access_restrictions = "none"
+
+[proof.response]
+format = "jws"

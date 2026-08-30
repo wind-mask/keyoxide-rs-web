@@ -1,0 +1,29 @@
+[about]
+name = "OpenCollective"
+shortname = "opencollective"
+homepage = "https://opencollective.com"
+
+[profile]
+display = "{{ claim_uri.parts.0 }}"
+uri = "https://opencollective.com/{{ claim_uri.parts.0 }}"
+
+[claim]
+uri = '^https://opencollective.com/(.*)/?'
+uri_is_ambiguous = false
+
+[proof]
+
+[proof.request]
+uri = "https://api.opencollective.com/graphql/v2"
+protocol = "graphql"
+access_restrictions = "none"
+
+[proof.request.graphql]
+query = "{ \"query\": \"query { collective(slug: \\\"{{ claim_uri.parts.0 }}\\\") { longDescription } }\" }"
+
+[proof.response]
+format = "json"
+
+[proof.target]
+relation = "contains"
+path = ["data", "collective", "longDescription"]

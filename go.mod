@@ -2,7 +2,10 @@ module codeberg.org/wind_mask/keyoxide-go-web
 
 go 1.27.0
 
-require codeberg.org/wind_mask/ariadne-identity-go v0.1.2
+require (
+	codeberg.org/wind_mask/ariadne-identity-go v0.1.2
+	github.com/syumai/workers v0.33.0
+)
 
 require (
 	github.com/ProtonMail/go-crypto v1.4.1 // indirect

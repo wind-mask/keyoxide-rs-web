@@ -1,0 +1,14 @@
+[package]
+name = "doip-openpgp"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+miette = "7.2.0"
+reqwest = "0.11.24"
+sequoia-net = "0.28.0"
+sequoia-openpgp = "1.18.0"
+thiserror = "1.0.39"
+
+[dev-dependencies]
+tokio = { version = "1", features = ["test-util"] }

@@ -1,1 +1,6 @@
 bin
+build/
+node_modules/
+.wrangler/
+.dev.vars
+target/
