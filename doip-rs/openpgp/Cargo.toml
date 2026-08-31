@@ -7,7 +7,7 @@ edition = "2021"
 miette = "7.2.0"
 reqwest = "0.11.24"
 sequoia-net = "0.28.0"
-sequoia-openpgp = "1.18.0"
+sequoia-openpgp = "2.4.1"
 thiserror = "1.0.39"
 
 [dev-dependencies]

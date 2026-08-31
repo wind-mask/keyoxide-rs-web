@@ -818,7 +818,7 @@ dependencies = [
  "miette",
  "reqwest",
  "sequoia-net",
- "sequoia-openpgp",
+ "sequoia-openpgp 2.1.0",
  "thiserror 1.0.69",
  "tokio",
 ]
@@ -2742,7 +2742,7 @@ dependencies = [
  "libc",
  "percent-encoding",
  "reqwest",
- "sequoia-openpgp",
+ "sequoia-openpgp 1.22.0",
  "tempfile",
  "thiserror 1.0.69",
  "tokio",
@@ -2759,6 +2759,33 @@ dependencies = [
  "anyhow",
  "base64 0.22.1",
  "buffered-reader",
+ "chrono",
+ "dyn-clone",
+ "getrandom 0.2.17",
+ "idna 1.1.0",
+ "lalrpop",
+ "lalrpop-util",
+ "lazy_static",
+ "libc",
+ "memsec",
+ "once_cell",
+ "regex",
+ "regex-syntax",
+ "sha1collisiondetection",
+ "thiserror 1.0.69",
+ "xxhash-rust",
+]
+
+[[package]]
+name = "sequoia-openpgp"
+version = "2.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "f0e334ce3ec5b9b47d86a80563b3ecec435f59acf37e86058b3b686a42c5a2ba"
+dependencies = [
+ "anyhow",
+ "argon2",
+ "base64 0.22.1",
+ "buffered-reader",
  "bzip2 0.5.2",
  "chrono",
  "dyn-clone",
@@ -2767,15 +2794,13 @@ dependencies = [
  "idna 1.1.0",
  "lalrpop",
  "lalrpop-util",
- "lazy_static",
  "libc",
  "memsec",
  "nettle",
- "once_cell",
  "regex",
  "regex-syntax",
  "sha1collisiondetection",
- "thiserror 1.0.69",
+ "thiserror 2.0.20",
  "xxhash-rust",
 ]
 
