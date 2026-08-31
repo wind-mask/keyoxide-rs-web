@@ -8,7 +8,7 @@
     "dev": "wrangler dev --local",
     "start": "wrangler dev --local"
   },
-  "devDependencies": {
+  "dependencies": {
     "wrangler": "^4.127.1"
   }
 }
