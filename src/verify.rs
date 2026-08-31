@@ -200,7 +200,7 @@ async fn is_misskey_instance(claim_uri: &str) -> bool {
 pub(crate) fn provider_icon_url(id: &str) -> String {
     let id = id.to_ascii_lowercase();
     match id.as_str() {
-        "github" | "github_social" | "gitea" | "forgejo" | "misskey" | "dns" | "matrix"
+        "github" | "github_social" | "gitea" | "forgejo" | "misskey" | "dns" | "matrix" | "openpgp"
         | "telegram" => format!(
             "https://design.keyoxide.org/brands/service-providers/{}/icon.svg",
             encode(&id)
